@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Angular Material Theme Splash</title>
+  <base href="/" />
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { --primary-color: #3f51b5; }
+    #splash-screen {
+      position: fixed; inset: 0;
+      display: flex; justify-content: center; align-items: center;
+      background-color: var(--primary-color); color: white;
+      z-index: 99999; font-family: 'Roboto', sans-serif;
+      transition: background-color 0.3s ease, opacity 0.5s ease;
+    }
+    .splash-card { width: 320px; text-align: center; padding: 24px; box-shadow: 0 6px 15px rgba(0,0,0,0.3); background: white; color: #333; border-radius: 12px; }
+    .logo { width: 56px; height: 56px; margin-bottom: 8px; animation: pulseZoom 2s ease-in-out infinite; }
+    @keyframes pulseZoom { 0%{transform:scale(1);}50%{transform:scale(1.08);}100%{transform:scale(1);} }
+    .spinner { margin: 16px auto 0; width: 40px; height: 40px; border: 4px solid rgba(255,255,255,0.3); border-top-color: var(--primary-color); border-radius: 50%; animation: spin 1s linear infinite; transition: border-top-color 0.5s ease; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <app-root></app-root>
+
+  <div id="splash-screen" aria-hidden="true">
+    <div class="splash-card" role="status" aria-live="polite">
+      <img src="assets/logo.svg" alt="Logo" class="logo" />
+      <h2>Mi App</h2>
+      <p>Cargando configuración...</p>
+      <div class="spinner" aria-hidden="true"></div>
+    </div>
+  </div>
+</body>
+</html>
